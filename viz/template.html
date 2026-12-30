@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>POLITISCOPE — Influence Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#111827ee; --border:#263041; --text:#e5e9f0; --muted:#8b98a9;
+    --mp:#ffffff; --party:#66d9e8; --country:#69db7c; --fp:#ff6b6b; --firm:#5b9dff;
+    --client:#ff922b; --donor:#ffd43b; --ind:#38d9a9; --accent:#22d3ee;
+  }
+  *{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);
+    color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  #graph{position:absolute;inset:0;cursor:grab} #graph.dragging{cursor:grabbing} #graph.pointer{cursor:pointer}
+
+  #topbar{position:fixed;top:0;left:0;right:0;display:flex;gap:14px;align-items:center;
+    padding:8px 14px;background:linear-gradient(#0a0e14f2,#0a0e14cc 70%,transparent);
+    pointer-events:none;z-index:5;flex-wrap:wrap}
+  #topbar h1{font-size:15px;margin:0;letter-spacing:.4px}
+  #topbar .sub{color:var(--muted);font-size:12px}
+  #stats{margin-left:auto;font-size:12px;color:var(--muted);text-align:right}
+  #stats b{color:var(--text)}
+  .src-chip{display:inline-block;border:1px solid var(--border);border-radius:10px;
+    padding:0 7px;margin-left:5px;font-size:10.5px;color:var(--muted)}
+
+  #searchwrap{position:fixed;top:46px;left:14px;z-index:6;width:320px}
+  #q{width:100%;background:#0d1420ee;border:1px solid var(--border);color:var(--text);
+    border-radius:8px;padding:7px 10px;font-size:13px;outline:none}
+  #q:focus{border-color:var(--accent)}
+  #results{margin-top:4px;background:var(--panel);border:1px solid var(--border);border-radius:8px;
+    overflow:hidden;display:none;max-height:280px;overflow-y:auto}
+  #results div{padding:6px 10px;cursor:pointer;font-size:12.5px;border-bottom:1px solid #1c2432}
+  #results div:hover,#results div:first-child{background:#1a2434}
+  #results .rt{color:var(--muted);font-size:10.5px;margin-left:6px}
+
+  #filters{position:fixed;top:88px;left:14px;z-index:6;background:var(--panel);
+    border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px}
+  #filters label{display:block;cursor:pointer;margin:2px 0;color:var(--muted)}
+  #filters label:hover{color:var(--text)}
+  #filters input{margin-right:6px;vertical-align:-1px}
+
+  #panel{position:fixed;top:46px;right:12px;width:360px;max-height:calc(100vh - 60px);
+    background:var(--panel);border:1px solid var(--border);border-radius:12px;z-index:7;
+    display:none;flex-direction:column;backdrop-filter:blur(6px)}
+  #panel.open{display:flex}
+  #panel header{padding:12px 14px 8px;border-bottom:1px solid var(--border)}
+  #panel h2{margin:0 0 6px;font-size:15.5px;line-height:1.3;padding-right:22px}
+  #closep{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--muted);
+    font-size:16px;cursor:pointer}
+  .chip{display:inline-block;border-radius:9px;padding:1px 8px;font-size:10.5px;margin:2px 4px 2px 0;
+    border:1px solid var(--border);color:var(--muted)}
+  .chip.type{color:#0a0e14;font-weight:600;border:none}
+  .chip.badge-ex{background:#7c5e10;color:#ffe9a8;border:none}
+  .chip.badge-union{background:#5b3a8e;color:#eadcff;border:none}
+  #pstat{padding:7px 14px;font-size:12px;color:var(--accent);border-bottom:1px solid var(--border)}
+  #pgroups{overflow-y:auto;padding:6px 0}
+  .group-h{padding:6px 14px 2px;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:7px}
+  .group-h .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .row{padding:5px 14px;cursor:pointer;display:flex;gap:8px;align-items:baseline;font-size:12.5px}
+  .row:hover{background:#1a2434}
+  .row .dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+  .row .sum{color:var(--muted);font-size:11px;margin-left:auto;text-align:right;flex:none;max-width:52%}
+  #pmore{padding:6px 14px;color:var(--muted);font-size:11.5px}
+
+  #legendbox,#howto{position:fixed;left:14px;z-index:6;background:var(--panel);
+    border:1px solid var(--border);border-radius:10px;font-size:12px;max-width:330px}
+  #howto{bottom:12px}
+  #legendbox{bottom:12px;left:auto;right:12px;display:none} /* legend folded into howto area on small screens */
+  #howto summary,#legendbox summary{cursor:pointer;padding:8px 12px;color:var(--text);font-weight:600}
+  #howto .body,#legendbox .body{padding:0 12px 10px;color:var(--muted)}
+  #howto li{margin:4px 0}
+  .lg-row{display:flex;align-items:center;gap:8px;margin:3px 0}
+  .lg-dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .lg-line{width:22px;height:0;border-top:2.5px solid;flex:none}
+
+  #tooltip{position:fixed;z-index:9;background:#0d1420f5;border:1px solid var(--border);
+    border-radius:8px;padding:6px 10px;font-size:12px;pointer-events:none;display:none;max-width:300px}
+  #tooltip .tt-type{color:var(--muted);font-size:10.5px}
+
+  #layout-status{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;
+    color:var(--muted);font-size:11.5px;background:#0d1420cc;padding:3px 12px;border-radius:10px}
+</style>
+</head>
+<body>
+<canvas id="graph"></canvas>
+
+<div id="topbar">
+  <div>
+    <h1>POLITISCOPE — Influence Map</h1>
+    <div class="sub">who donates, lobbies &amp; acts for whom in Australia</div>
+  </div>
+  <div id="stats"></div>
+</div>
+
+<div id="searchwrap">
+  <input id="q" type="text" placeholder="Search firms, clients, donors, MPs, countries…" autocomplete="off">
+  <div id="results"></div>
+</div>
+
+<div id="filters"></div>
+
+<div id="panel">
+  <header>
+    <button id="closep" title="Close">✕</button>
+    <h2 id="ptitle"></h2>
+    <div id="pchips"></div>
+  </header>
+  <div id="pstat"></div>
+  <div id="pgroups"></div>
+  <div id="pmore"></div>
+</div>
+
+<details id="howto" open>
+  <summary>How to use this map</summary>
+  <div class="body">
+    <b>Actions speak louder than words.</b>
+    <ul>
+      <li>Click a party, candidate or firm — the view rebuilds around it and its
+          constellation opens: donations, lobbying relationships, foreign principals, countries.</li>
+      <li>★ marks registered <b>parliamentary lobbying</b> activity; cyan ring = record matched
+          across registers (same ABN/name in two sources).</li>
+      <li>Click any connection to drill deeper. Search jumps anywhere.</li>
+      <li>Then compare what you see here with what a candidate says in speeches.</li>
+    </ul>
+  </div>
+</details>
+
+<div id="layout-status"></div>
+<div id="tooltip"></div>
+
+<script>
+window.__err = null;
+window.addEventListener('error', function(e){ window.__err = String(e.message); });
+</script>
+<script id="graph-data" type="application/json">__GRAPH_JSON__</script>
+<script>
+(function(){
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('graph-data').textContent);
+  var NODES = DATA.nodes, EDGES = DATA.edges;
+
+  var NODE_COLOR = {mp:'#ffffff', party:'#66d9e8', country:'#69db7c', foreign_principal:'#ff6b6b',
+                    lobbyist_firm:'#5b9dff', client:'#ff922b', donor:'#ffd43b', individual_lobbyist:'#38d9a9'};
+  var NODE_BASE_R = {mp:6.5, party:5, country:5, foreign_principal:4.5, lobbyist_firm:4.5,
+                     client:3, donor:2.2, individual_lobbyist:2.4};
+  var REL_COLOR = {represents:'#5b9dff', employs:'#38d9a9', acts_for:'#ff6b6b',
+                   principal_in:'#69db7c', donated_to:'#ffd43b'};
+  var REL_LABEL = {represents:'Represents (client)', employs:'Works at (lobbyist)',
+                   acts_for:'Acts for (foreign principal)', principal_in:'Principal is from (country)',
+                   donated_to:'Donated to'};
+  var TYPE_LABEL = {mp:'Member of Parliament', party:'Party / recipient', country:'Country',
+                    foreign_principal:'Foreign principal', lobbyist_firm:'Lobbyist firm',
+                    client:'Client', donor:'Donor', individual_lobbyist:'Individual lobbyist'};
+  var TYPE_ORDER = ['mp','party','country','foreign_principal','lobbyist_firm','client','donor','individual_lobbyist'];
+
+  // ---- index ---------------------------------------------------------------
+  var byId = new Map();
+  NODES.forEach(function(n, i){ n._i = i; byId.set(n.id, n); });
+  var adj = new Map();           // id -> [{e, other}]
+  NODES.forEach(function(n){ adj.set(n.id, []); });
+  EDGES.forEach(function(e, i){
+    e._i = i;
+    if (adj.has(e.source)) adj.get(e.source).push({e:e, other:byId.get(e.target)});
+    if (adj.has(e.target)) adj.get(e.target).push({e:e, other:byId.get(e.source)});
+  });
+
+  // ---- canvas / camera -------------------------------------------------------
+  var cv = document.getElementById('graph'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  function resize(){
+    DPR = window.devicePixelRatio || 1;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    dirty = true;
+  }
+  var cam = {x:0, y:0, k:0.5};
+  function w2s(x, y){ return [(x - cam.x) * cam.k + W/2, (y - cam.y) * cam.k + H/2]; }
+  function s2w(sx, sy){ return [(sx - W/2) / cam.k + cam.x, (sy - H/2) / cam.k + cam.y]; }
+
+  // ---- deterministic layout ----------------------------------------------------
+  var N = NODES.length;
+  var px = new Float64Array(N), py = new Float64Array(N),
+      vx = new Float64Array(N), vy = new Float64Array(N);
+  var seed = 987654321;
+  function rnd(){ seed = (seed * 1103515205 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  function strHash(s){ var h = 2166136261; for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; } return h; }
+
+  NODES.forEach(function(n, i){
+    var tIdx = Math.max(0, TYPE_ORDER.indexOf(n.type));
+    var ang = (tIdx / TYPE_ORDER.length) * Math.PI * 2 + rnd() * 0.9 - 0.45;
+    var h = strHash(n.id);
+    var rad = 220 + ((h >>> 8) % 1300);
+    px[i] = Math.cos(ang) * rad; py[i] = Math.sin(ang) * rad;
+  });
+
+  var REST = {donated_to:95, represents:70, acts_for:85, principal_in:55, employs:45};
+  var alpha = 1.0;
+  var settled = false, dirty = true;
+
+  function tick(){
+    var i, j, a, b, dx, dy, d2, d, f, ux, uy;
+    // repulsion via uniform grid
+    var CELL = 64, grid = new Map();
+    for (i = 0; i < N; i++){
+      var key = ((px[i] / CELL) | 0) + ',' + ((py[i] / CELL) | 0);
+      var bucket = grid.get(key); if (!bucket){ bucket = []; grid.set(key, bucket); }
+      bucket.push(i);
+    }
+    for (i = 0; i < N; i++){
+      var cx = (px[i] / CELL) | 0, cy = (py[i] / CELL) | 0;
+      for (var gx = cx - 1; gx <= cx + 1; gx++) for (var gy = cy - 1; gy <= cy + 1; gy++){
+        var bucket2 = grid.get(gx + ',' + gy); if (!bucket2) continue;
+        for (var bi = 0; bi < bucket2.length; bi++){
+          j = bucket2[bi]; if (j <= i) continue;
+          dx = px[j] - px[i]; dy = py[j] - py[i];
+          d2 = dx*dx + dy*dy;
+          if (d2 > 4900 || d2 === 0) continue;      // cutoff 70px
+          d = Math.sqrt(d2);
+          f = Math.min(3, 95 * alpha / (d2 + 40));
+          ux = dx / d; uy = dy / d;
+          vx[i] -= ux * f; vy[i] -= uy * f;
+          vx[j] += ux * f; vy[j] += uy * f;
+        }
+      }
+    }
+    // springs
+    for (i = 0; i < EDGES.length; i++){
+      var e = EDGES[i];
+      a = byId.get(e.source)._i; b = byId.get(e.target)._i;
+      dx = px[b] - px[a]; dy = py[b] - py[a];
+      d = Math.sqrt(dx*dx + dy*dy) || 1;
+      var rest = REST[e.rel] || 70;
+      f = 0.06 * alpha * (d - rest);
+      ux = dx / d; uy = dy / d;
+      vx[a] += ux * f; vy[a] += uy * f;
+      vx[b] -= ux * f; vy[b] -= uy * f;
+    }
+    // gravity + integrate
+    for (i = 0; i < N; i++){
+      vx[i] -= px[i] * 0.045 * alpha; vy[i] -= py[i] * 0.045 * alpha;
+      vx[i] *= 0.55; vy[i] *= 0.55;
+      px[i] += vx[i]; py[i] += vy[i];
+    }
+    alpha *= 0.986;
+    if (alpha < 0.012 && !settled){ settled = true; setStatus('layout stable'); dirty = true; }
+  }
+
+  // ---- draw --------------------------------------------------------------------
+  var selectedId = null, hoverId = null;
+  var relFilter = {}; Object.keys(REL_LABEL).forEach(function(r){ relFilter[r] = true; });
+  var labelSet = new Set();
+  (function(){
+    var sorted = NODES.slice().sort(function(a,b){ return b.degree - a.degree; });
+    for (var i = 0; i < Math.min(160, sorted.length); i++) labelSet.add(sorted[i].id);
+    NODES.forEach(function(n){ if (n.type === 'mp') labelSet.add(n.id); });
+  })();
+
+  function nodeR(n){ return (NODE_BASE_R[n.type] || 3) * (1 + Math.min(1.5, Math.sqrt(n.degree) * 0.3)); }
+
+  function draw(){
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = '#0a0e14'; ctx.fillRect(0, 0, W, H);
+    var sel = selectedId ? byId.get(selectedId) : null;
+    var nbrs = new Set();
+    if (sel){ adj.get(sel.id).forEach(function(a){ if (relFilter[a.e.rel]) nbrs.add(a.other.id); }); }
+
+    // edges: dim pass first, then highlighted
+    var i, e, s, t, p, q;
+    for (i = 0; i < EDGES.length; i++){
+      e = EDGES[i];
+      if (!relFilter[e.rel]) continue;
+      var hot = sel && (e.source === sel.id || e.target === sel.id);
+      if (sel && !hot) { drawEdge(e, 0.05); }
+    }
+    if (sel){ for (i = 0; i < EDGES.length; i++){ e = EDGES[i]; if (!relFilter[e.rel]) continue;
+      if (e.source === sel.id || e.target === sel.id) drawEdge(e, 0.9); } }
+    else { for (i = 0; i < EDGES.length; i++){ e = EDGES[i]; if (relFilter[e.rel]) drawEdge(e, 0.4); } }
+
+    // nodes
+    for (i = 0; i < N; i++){
+      var n = NODES[i]; p = w2s(px[i], py[i]);
+      if (p[0] < -30 || p[0] > W+30 || p[1] < -30 || p[1] > H+30) continue;
+      var r = Math.max(1.2, nodeR(n) * Math.min(1.6, Math.max(0.55, cam.k)));
+      var dim = sel && n.id !== sel.id && !nbrs.has(n.id);
+      ctx.globalAlpha = dim ? 0.14 : 1;
+      ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.2832);
+      ctx.fillStyle = NODE_COLOR[n.type] || '#999'; ctx.fill();
+      if (n.merged_from){ ctx.beginPath(); ctx.arc(p[0], p[1], r + 2.4, 0, 6.2832);
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.3; ctx.stroke(); }
+      if (sel && n.id === sel.id){
+        ctx.beginPath(); ctx.arc(p[0], p[1], r + 3.5, 0, 6.2832);
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.shadowColor = '#fff'; ctx.shadowBlur = 10;
+        ctx.stroke(); ctx.shadowBlur = 0;
+      } else if (hoverId === n.id){
+        ctx.beginPath(); ctx.arc(p[0], p[1], r + 2.5, 0, 6.2832);
+        ctx.strokeStyle = '#ffffff88'; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // labels
+    if (cam.k > 0.42){
+      ctx.font = '10.5px system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      for (i = 0; i < N; i++){
+        var n2 = NODES[i];
+        var isFocus = sel && (n2.id === sel.id || nbrs.has(n2.id));
+        if (!isFocus && !labelSet.has(n2.id)) continue;
+        p = w2s(px[i], py[i]);
+        if (p[0] < -80 || p[0] > W+80 || p[1] < -20 || p[1] > H+20) continue;
+        var dim2 = sel && !isFocus;
+        ctx.globalAlpha = dim2 ? 0.15 : 0.92;
+        var lx = p[0] + nodeR(n2) * Math.min(1.6, Math.max(0.55, cam.k)) + 5, ly = p[1];
+        ctx.lineWidth = 3; ctx.strokeStyle = '#0a0e14';
+        ctx.strokeText(n2.label, lx, ly);
+        ctx.fillStyle = isFocus && sel && n2.id === sel.id ? '#ffffff' : '#c6cfdb';
+        ctx.fillText(n2.label, lx, ly);
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+
+  function drawEdge(e, alphaV){
+    var s = byId.get(e.source), t = byId.get(e.target);
+    if (!s || !t) return;
+    var p = w2s(px[s._i], py[s._i]), q = w2s(px[t._i], py[t._i]);
+    ctx.globalAlpha = alphaV;
+    ctx.strokeStyle = REL_COLOR[e.rel] || '#888';
+    ctx.lineWidth = e.rel === 'donated_to'
+      ? 0.5 + Math.min(3.2, Math.log10(Math.max(1000, (e.attrs.total || 1000)) / 1000) * 1.15)
+      : 1;
+    if (e.rel === 'acts_for' && e.attrs.has_parliamentary){ ctx.strokeStyle = '#ff9b9b'; ctx.lineWidth = 1.6; }
+    ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  // ---- animation loop ----------------------------------------------------------
+  var statusEl = document.getElementById('layout-status');
+  function setStatus(txt){ statusEl.textContent = txt; if (txt === 'layout stable') setTimeout(function(){ statusEl.style.opacity = 0; }, 2500); }
+  function frame(){
+    if (!settled){ for (var t = 0; t < 4 && !settled; t++) tick(); dirty = true; }
+    if (dirty){ draw(); dirty = false; }
+    requestAnimationFrame(frame);
+  }
+
+  // ---- interaction -------------------------------------------------------------
+  var drag = null, moved = false;
+  cv.addEventListener('mousedown', function(ev){ drag = {x:ev.clientX, y:ev.clientY, cx:cam.x, cy:cam.y}; moved = false; cv.classList.add('dragging'); });
+  window.addEventListener('mouseup', function(ev){
+    if (drag && !moved){
+      var w = s2w(ev.clientX, ev.clientY);
+      var hit = pick(w[0], w[1]);
+      selectNode(hit ? hit.id : null, false);
+    }
+    drag = null; cv.classList.remove('dragging');
+  });
+  window.addEventListener('mousemove', function(ev){
+    if (drag){
+      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      cam.x = drag.cx - dx / cam.k; cam.y = drag.cy - dy / cam.k; dirty = true;
+    } else {
+      var w = s2w(ev.clientX, ev.clientY);
+      var hit = pick(w[0], w[1]);
+      var hid = hit ? hit.id : null;
+      if (hid !== hoverId){ hoverId = hid; dirty = true; showTooltip(hit, ev.clientX, ev.clientY); }
+      else if (hit) showTooltip(hit, ev.clientX, ev.clientY);
+      cv.classList.toggle('pointer', !!hit);
+    }
+  });
+  cv.addEventListener('wheel', function(ev){
+    ev.preventDefault();
+    var factor = Math.exp(-ev.deltaY * 0.0016);
+    var nk = Math.min(6, Math.max(0.08, cam.k * factor));
+    var w = s2w(ev.clientX, ev.clientY);
+    cam.x = w[0] - (ev.clientX - W/2) / nk;
+    cam.y = w[1] - (ev.clientY - H/2) / nk;
+    cam.k = nk; dirty = true;
+  }, {passive:false});
+
+  function pick(wx, wy){
+    var best = null, bestD = Infinity;
+    for (var i = 0; i < N; i++){
+      var dx = px[i] - wx, dy = py[i] - wy;
+      var d2 = dx*dx + dy*dy;
+      var rr = Math.max(nodeR(NODES[i]) + 5 / cam.k, 9 / cam.k);
+      if (d2 < rr * rr && d2 < bestD){ bestD = d2; best = NODES[i]; }
+    }
+    return best;
+  }
+
+  // ---- tooltip -------------------------------------------------------------------
+  var tip = document.getElementById('tooltip');
+  function showTooltip(n, x, y){
+    if (!n){ tip.style.display = 'none'; return; }
+    var extra = [];
+    if (n.attrs.abn) extra.push('ABN ' + n.attrs.abn);
+    if (n.attrs.family) extra.push(n.attrs.family);
+    if (n.attrs.chamber) extra.push(n.attrs.chamber === 'SEN' ? 'Senate' : 'House');
+    if (n.attrs.former_gov) extra.push('ex-govt');
+    tip.innerHTML = '<b>' + esc(n.label) + '</b><br><span class="tt-type">' +
+      esc(TYPE_LABEL[n.type] || n.type) + ' · ' + n.degree + ' connections' +
+      (extra.length ? ' · ' + esc(extra.join(' · ')) : '') + '</span>';
+    tip.style.display = 'block';
+    tip.style.left = Math.min(x + 14, W - 320) + 'px';
+    tip.style.top = (y + 12) + 'px';
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  // ---- selection + constellation panel --------------------------------------------
+  var flyAnim = null;
+  function selectNode(id, fly){
+    selectedId = id; dirty = true;
+    var panel = document.getElementById('panel');
+    if (!id){ panel.classList.remove('open'); history.replaceState(null, '', location.pathname + location.search); return; }
+    var n = byId.get(id); if (!n) return;
+    history.replaceState(null, '', '#node=' + encodeURIComponent(id));
+    if (fly) flyTo(n);
+    renderPanel(n);
+    panel.classList.add('open');
+  }
+
+  function flyTo(n){
+    var start = {x:cam.x, y:cam.y, k:cam.k}, t0 = performance.now();
+    var tx = px[n._i], ty = py[n._i], tk = Math.max(cam.k, 1.1);
+    if (flyAnim) cancelAnimationFrame(flyAnim);
+    function step(t){
+      var p = Math.min(1, (t - t0) / 380), ease = 1 - Math.pow(1 - p, 3);
+      cam.x = start.x + (tx - start.x) * ease;
+      cam.y = start.y + (ty - start.y) * ease;
+      cam.k = start.k + (tk - start.k) * ease;
+      dirty = true;
+      if (p < 1) flyAnim = requestAnimationFrame(step); else flyAnim = null;
+    }
+    flyAnim = requestAnimationFrame(step);
+  }
+
+  function money(v){ return '$' + Number(v || 0).toLocaleString('en-AU', {maximumFractionDigits:0}); }
+
+  function edgeSummary(e, other){
+    var a = e.attrs || '';
+    if (e.rel === 'donated_to'){
+      var s = money(a.total) + ' · ' + (a.count || 1) + '×';
+      if (a.first && a.last && a.first !== a.last) s += ' · ' + a.first + ' → ' + a.last;
+      return s;
+    }
+    if (e.rel === 'acts_for'){
+      var types = (a.activity_types || []).join(', ');
+      var star = a.has_parliamentary ? '★ ' : '';
+      var win = (a.act_start && a.act_end) ? ' (' + a.act_start + ' → ' + a.act_end + ')' : '';
+      return star + (types || 'lobbying activity') + win;
+    }
+    if (e.rel === 'employs'){
+      if (a.former_gov) return 'EX-GOVT' + (a.previous_position ? ' — ' + a.previous_position : '');
+      return a.job_title || '';
+    }
+    return '';
+  }
+
+  function renderPanel(n){
+    document.getElementById('ptitle').textContent = n.label;
+    var chips = [];
+    chips.push('<span class="chip type" style="background:' + (NODE_COLOR[n.type] || '#999') + '">' +
+      esc(TYPE_LABEL[n.type] || n.type) + '</span>');
+    (n.roles || []).forEach(function(r){ if (r !== n.type) chips.push('<span class="chip">' + esc(TYPE_LABEL[r] || r) + '</span>'); });
+    (n.badges || []).forEach(function(b){
+      if (b === 'ex-govt') chips.push('<span class="chip badge-ex" title="' + esc(n.attrs.previous_position || '') + '">EX-GOVT' +
+        (n.attrs.previous_position ? ' · ' + esc(n.attrs.previous_position) : '') + '</span>');
+      else if (b === 'union') chips.push('<span class="chip badge-union">UNION</span>');
+      else chips.push('<span class="chip">' + esc(b) + '</span>');
+    });
+    if ((n.sources || []).length) chips.push('<span class="chip" title="registers this entity appears in">in: ' + n.sources.map(esc).join(', ') + '</span>');
+    if ((n.merged_from || []).length) chips.push('<span class="chip" title="' + esc(n.merged_from.join(', ')) + '">⧉ matched across ' + (n.merged_from.length + 1) + ' records</span>');
+    document.getElementById('pchips').innerHTML = chips.join('');
+
+    var direct = adj.get(n.id).filter(function(a){ return relFilter[a.e.rel]; });
+    var onehopSet = new Set();
+    direct.forEach(function(a){ adj.get(a.other.id).forEach(function(b2){
+      if (relFilter[b2.e.rel] && b2.other.id !== n.id && !direct.some(function(d){ return d.other.id === b2.other.id; }))
+        onehopSet.add(b2.other.id); }); });
+    document.getElementById('pstat').textContent = direct.length + ' direct · ' + onehopSet.size + ' one-hop';
+
+    var groups = new Map();
+    direct.forEach(function(a){
+      var g = groups.get(a.e.rel) || []; g.push(a); groups.set(a.e.rel, g);
+    });
+    var keys = Array.from(groups.keys()).sort(function(x, y){ return groups.get(y).length - groups.get(x).length; });
+    var html = '';
+    keys.forEach(function(rel){
+      var list = groups.get(rel).slice().sort(function(a, b){
+        return (b.e.attrs.total || 0) - (a.e.attrs.total || 0) || a.other.label.localeCompare(b.other.label); });
+      html += '<div class="group-h"><span class="dot" style="background:' + (REL_COLOR[rel] || '#888') + '"></span>' +
+        esc(REL_LABEL[rel] || rel) + ' · ' + list.length + '</div>';
+      var show = list.slice(0, 60);
+      show.forEach(function(a){
+        html += '<div class="row" data-id="' + esc(a.other.id) + '"><span class="dot" style="background:' +
+          (NODE_COLOR[a.other.type] || '#999') + '"></span><span>' + esc(a.other.label) + '</span>' +
+          '<span class="sum">' + esc(edgeSummary(a.e, a.other)) + '</span></div>';
+      });
+      if (list.length > show.length) html += '<div id="pmore">…and ' + (list.length - show.length) + ' more in this group</div>';
+    });
+    var pg = document.getElementById('pgroups');
+    pg.innerHTML = html;
+    pg.querySelectorAll('.row').forEach(function(row){
+      row.addEventListener('click', function(){ selectNode(row.getAttribute('data-id'), true); });
+    });
+  }
+
+  document.getElementById('closep').addEventListener('click', function(){ selectNode(null, false); });
+
+  // ---- search ----------------------------------------------------------------------
+  var qEl = document.getElementById('q'), resEl = document.getElementById('results');
+  qEl.addEventListener('input', function(){
+    var q = qEl.value.trim().toLowerCase();
+    if (q.length < 2){ resEl.style.display = 'none'; return; }
+    var hits = [];
+    for (var i = 0; i < N && hits.length < 400; i++){
+      if (NODES[i].label.toLowerCase().indexOf(q) !== -1) hits.push(NODES[i]);
+    }
+    hits.sort(function(a, b){ return b.degree - a.degree; });
+    resEl.innerHTML = '';
+    hits.slice(0, 10).forEach(function(n){
+      var d = document.createElement('div');
+      d.innerHTML = esc(n.label) + '<span class="rt">' + esc(TYPE_LABEL[n.type] || n.type) + '</span>';
+      d.addEventListener('click', function(){ selectNode(n.id, true); resEl.style.display = 'none'; qEl.value = n.label; });
+      resEl.appendChild(d);
+    });
+    resEl.style.display = hits.length ? 'block' : 'none';
+  });
+  qEl.addEventListener('keydown', function(ev){
+    if (ev.key === 'Enter'){ var first = resEl.querySelector('div'); if (first) first.click(); }
+    if (ev.key === 'Escape'){ resEl.style.display = 'none'; }
+  });
+
+  // ---- filters ---------------------------------------------------------------------
+  var fEl = document.getElementById('filters');
+  Object.keys(REL_LABEL).forEach(function(rel){
+    var count = (DATA.meta.counts.edges_by_rel || {})[rel] || 0;
+    if (!count) return;
+    var lab = document.createElement('label');
+    lab.innerHTML = '<input type="checkbox" checked data-rel="' + rel + '"> ' +
+      '<span style="color:' + (REL_COLOR[rel] || '#888') + '">━</span> ' + esc(REL_LABEL[rel]) + ' (' + count.toLocaleString() + ')';
+    fEl.appendChild(lab);
+  });
+  fEl.addEventListener('change', function(ev){
+    var rel = ev.target.getAttribute('data-rel'); if (!rel) return;
+    relFilter[rel] = ev.target.checked; dirty = true;
+    if (selectedId) renderPanel(byId.get(selectedId));
+  });
+
+  // ---- topbar stats ------------------------------------------------------------------
+  (function(){
+    var c = DATA.meta.counts || {};
+    var srcChips = (DATA.meta.sources || []).map(function(s){
+      return '<span class="src-chip">' + esc(s.id) + ' · ' + esc(s.snapshot || s.retrieved || '') + '</span>';
+    }).join('');
+    document.getElementById('stats').innerHTML =
+      '<b>' + (c.nodes || 0).toLocaleString() + '</b> nodes · <b>' + (c.edges || 0).toLocaleString() + '</b> edges' + srcChips;
+  })();
+
+  // ---- deep link ---------------------------------------------------------------------
+  function fromHash(){
+    var m = /#node=([^&]+)/.exec(location.hash);
+    if (m){ var id = decodeURIComponent(m[1]); if (byId.has(id)) selectNode(id, false); }
+  }
+  window.addEventListener('popstate', fromHash);
+
+  // ---- boot ----------------------------------------------------------------------------
+  window.addEventListener('resize', resize);
+  resize();
+  setStatus('laying out graph…');
+  requestAnimationFrame(frame);
+  fromHash();
+  window.__pi = {nodes: N, edges: EDGES.length};
+})();
+</script>
+</body>
+</html>
