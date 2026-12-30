@@ -1,0 +1,1364 @@
+{
+ "merges": [
+  {
+   "absorbed": "donor:aa-holdings-pty-ltd",
+   "join_key": "name:aa holdings pty ltd",
+   "primary": "client:aa-holdings-pty-ltd"
+  },
+  {
+   "absorbed": "client:abel-energy#2",
+   "join_key": "name:abel energy",
+   "primary": "client:abel-energy"
+  },
+  {
+   "absorbed": "client:advanced-offsite-constructions-pty-ltd",
+   "join_key": "abn:48630952359",
+   "primary": "client:advanced-offsite-construction-pty-ltd"
+  },
+  {
+   "absorbed": "client:the-society-of-hospital-pharmacists-of-australia",
+   "join_key": "abn:54004553806",
+   "primary": "client:advanced-pharmacy-australia"
+  },
+  {
+   "absorbed": "donor:afterpay-australia-pty-ltd",
+   "join_key": "name:afterpay australia pty ltd",
+   "primary": "client:afterpay-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:agl-energy-ltd",
+   "join_key": "abn:74115061375",
+   "primary": "client:agl-energy-limited"
+  },
+  {
+   "absorbed": "donor:agl-energy-limited",
+   "join_key": "name:agl energy limited",
+   "primary": "client:agl-energy-limited"
+  },
+  {
+   "absorbed": "client:agripower-australia-limited",
+   "join_key": "abn:23132823226",
+   "primary": "client:agripower"
+  },
+  {
+   "absorbed": "client:cerebral-palsy-alliance",
+   "join_key": "abn:45000062288",
+   "primary": "client:alliance20"
+  },
+  {
+   "absorbed": "donor:amazon-web-services-australia-pty-ltd",
+   "join_key": "name:amazon web services australia pty ltd",
+   "primary": "client:amazon-web-services-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:amgen-australia-pty-ltd",
+   "join_key": "abn:31051057428",
+   "primary": "client:amgen-australia"
+  },
+  {
+   "absorbed": "fits_registrant:api-management-pty-ltd",
+   "join_key": "abn:66112677595",
+   "primary": "client:api-management-pty-ltd"
+  },
+  {
+   "absorbed": "client:aspen-medical-pty-ltd",
+   "join_key": "abn:32105250413",
+   "primary": "client:aspen-medical-pty-limited"
+  },
+  {
+   "absorbed": "donor:astrazeneca-pty-ltd",
+   "join_key": "name:astrazeneca pty ltd",
+   "primary": "client:astrazeneca-pty-ltd"
+  },
+  {
+   "absorbed": "client:ausbiotech-ltd-abn-87-006-509-726",
+   "join_key": "abn:87006509726",
+   "primary": "client:ausbiotech"
+  },
+  {
+   "absorbed": "client:auscycling-limited",
+   "join_key": "abn:70644149351",
+   "primary": "client:auscycling"
+  },
+  {
+   "absorbed": "donor:austal-limited",
+   "join_key": "name:austal limited",
+   "primary": "client:austal-limited"
+  },
+  {
+   "absorbed": "donor:australia-china-business-council",
+   "join_key": "name:australia china business council",
+   "primary": "client:australia-china-business-council"
+  },
+  {
+   "absorbed": "fits_registrant:australia-pacific-lng-pty-ltd",
+   "join_key": "abn:68001646331",
+   "primary": "client:australia-pacific-lng-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:australian-academy-of-science",
+   "join_key": "abn:90700613342",
+   "primary": "client:australian-academy-of-science"
+  },
+  {
+   "absorbed": "donor:australian-agricultural-company-limited",
+   "join_key": "name:australian agricultural company limited",
+   "primary": "client:australian-agricultural-company-limited"
+  },
+  {
+   "absorbed": "client:australian-entertainment-industry-association-trading-as-live-performance-australia",
+   "join_key": "abn:43095907857",
+   "primary": "client:australian-entertainment-industry-association"
+  },
+  {
+   "absorbed": "client:australian-federation-of-travel-agents-limited",
+   "join_key": "abn:72001444275",
+   "primary": "client:australian-federation-of-travel-agents"
+  },
+  {
+   "absorbed": "client:the-australian-federation-of-travel-agents-ltd",
+   "join_key": "abn:72001444275",
+   "primary": "client:australian-federation-of-travel-agents"
+  },
+  {
+   "absorbed": "donor:australian-hotels-association-nsw",
+   "join_key": "name:australian hotels association nsw",
+   "primary": "client:australian-hotels-association-nsw"
+  },
+  {
+   "absorbed": "client:australian-investment-council#2",
+   "join_key": "name:australian investment council",
+   "primary": "client:australian-investment-council"
+  },
+  {
+   "absorbed": "client:australian-investment-council-limited",
+   "join_key": "abn:84056885708",
+   "primary": "client:australian-investment-council#2"
+  },
+  {
+   "absorbed": "client:australian-mobile-telecommunications-association-amta",
+   "join_key": "abn:98065814315",
+   "primary": "client:australian-mobile-telecommunications-association"
+  },
+  {
+   "absorbed": "client:australian-recording-industry-association-limited",
+   "join_key": "abn:72002692944",
+   "primary": "client:australian-recording-industry-association"
+  },
+  {
+   "absorbed": "donor:australian-recording-industry-association",
+   "join_key": "name:australian recording industry association",
+   "primary": "client:australian-recording-industry-association"
+  },
+  {
+   "absorbed": "client:autism-association-of-australia-ltd",
+   "join_key": "abn:42130217962",
+   "primary": "client:autism-association-of-australia-abn-42-130-217-962"
+  },
+  {
+   "absorbed": "donor:avalon-airport-australia-pty-ltd",
+   "join_key": "name:avalon airport australia pty ltd",
+   "primary": "client:avalon-airport-australia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:banksia-growth-pty-ltd",
+   "join_key": "name:banksia growth pty ltd",
+   "primary": "client:banksia-growth-pty-ltd"
+  },
+  {
+   "absorbed": "client:bayer-australia-ltd-abn-22-000-138-714",
+   "join_key": "abn:22000138714",
+   "primary": "client:bayer-australia-ltd"
+  },
+  {
+   "absorbed": "donor:bayer-australia-ltd",
+   "join_key": "name:bayer australia ltd",
+   "primary": "client:bayer-australia-ltd"
+  },
+  {
+   "absorbed": "client:beach-energy-limited",
+   "join_key": "abn:20007617969",
+   "primary": "client:beach-energy"
+  },
+  {
+   "absorbed": "donor:bensons-property-group-pty-ltd",
+   "join_key": "name:bensons property group pty ltd",
+   "primary": "client:bensons-property-group-pty-ltd"
+  },
+  {
+   "absorbed": "client:bgh-capital-pty-ltd-abn-59-617-386-982",
+   "join_key": "abn:59617386982",
+   "primary": "client:bgh-capital-pty-ltd"
+  },
+  {
+   "absorbed": "client:bhp-group",
+   "join_key": "abn:49004028077",
+   "primary": "client:bhp-billiton-group"
+  },
+  {
+   "absorbed": "client:bhp-group-limited",
+   "join_key": "abn:49004028077",
+   "primary": "client:bhp-billiton-group"
+  },
+  {
+   "absorbed": "donor:black-sky-aerospace-pty-ltd",
+   "join_key": "name:black sky aerospace pty ltd",
+   "primary": "client:black-sky-aerospace-pty-ltd"
+  },
+  {
+   "absorbed": "donor:blackmores-limited",
+   "join_key": "name:blackmores limited",
+   "primary": "client:blackmores-limited"
+  },
+  {
+   "absorbed": "donor:bluescope-steel-ltd",
+   "join_key": "name:bluescope steel ltd",
+   "primary": "client:bluescope-steel-ltd"
+  },
+  {
+   "absorbed": "donor:boral-limited",
+   "join_key": "name:boral limited",
+   "primary": "client:boral-limited"
+  },
+  {
+   "absorbed": "client:carbon-market-institute-limited",
+   "join_key": "abn:11146804668",
+   "primary": "client:bowel-cancer-digestive-research-institute-australia"
+  },
+  {
+   "absorbed": "client:brisbane-convention-exhibition-centre-bcec",
+   "join_key": "abn:40055184322",
+   "primary": "client:brisbane-convention-and-exhibition-centre"
+  },
+  {
+   "absorbed": "donor:bristol-myers-squibb-australia-pty-ltd",
+   "join_key": "name:bristol myers squibb australia pty ltd",
+   "primary": "client:bristol-myers-squibb-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:built-pty-ltd",
+   "join_key": "abn:24083928045",
+   "primary": "client:built-pty-limited"
+  },
+  {
+   "absorbed": "donor:built-pty-limited",
+   "join_key": "name:built pty limited",
+   "primary": "client:built-pty-limited"
+  },
+  {
+   "absorbed": "client:cae-australia-pty-ltd",
+   "join_key": "abn:16066670522",
+   "primary": "client:cae"
+  },
+  {
+   "absorbed": "fits_registrant:cambridge-aerospace-limited",
+   "join_key": "name:cambridge aerospace limited",
+   "primary": "client:cambridge-aerospace-limited"
+  },
+  {
+   "absorbed": "donor:camm-agricultural-group",
+   "join_key": "name:camm agricultural group",
+   "primary": "client:camm-agricultural-group"
+  },
+  {
+   "absorbed": "client:carbonix",
+   "join_key": "abn:25154876392",
+   "primary": "client:carbonicboats-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:chevron-australia-pty-ltd",
+   "join_key": "abn:29086197757",
+   "primary": "client:chevron"
+  },
+  {
+   "absorbed": "client:chiesi-farmaceutici-s-p-a",
+   "join_key": "abn:72145180865",
+   "primary": "client:chiesi-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:monash-university",
+   "join_key": "abn:12377614012",
+   "primary": "client:climateworks-centre"
+  },
+  {
+   "absorbed": "donor:coal-australia-limited",
+   "join_key": "name:coal australia limited",
+   "primary": "client:coal-australia-limited"
+  },
+  {
+   "absorbed": "client:layer-8-networks-pty-ltd",
+   "join_key": "abn:12626832559",
+   "primary": "client:coinflip-tech"
+  },
+  {
+   "absorbed": "client:college-of-emergency-nursing-australasia#2",
+   "join_key": "name:college of emergency nursing australasia",
+   "primary": "client:college-of-emergency-nursing-australasia"
+  },
+  {
+   "absorbed": "client:connected-media#2",
+   "join_key": "name:connected media",
+   "primary": "client:connected-media"
+  },
+  {
+   "absorbed": "client:my-emergency-doctor-abn-54-610-209-884",
+   "join_key": "abn:54610209884",
+   "primary": "client:connected-medical-solutions-abn-54-610-209-884"
+  },
+  {
+   "absorbed": "client:consolidated-properties-group-pty-ltd",
+   "join_key": "abn:42134685582",
+   "primary": "client:consolidated-properties"
+  },
+  {
+   "absorbed": "client:copenhagen-infrastructure-partners#2",
+   "join_key": "name:copenhagen infrastructure partners",
+   "primary": "client:copenhagen-infrastructure-partners"
+  },
+  {
+   "absorbed": "client:cornerstone-ondemand-australia-pty-ltd",
+   "join_key": "abn:41159303401",
+   "primary": "client:cornerstone-on-demand"
+  },
+  {
+   "absorbed": "client:crestlink-pty-ltd",
+   "join_key": "abn:91615631386",
+   "primary": "client:crestlink"
+  },
+  {
+   "absorbed": "donor:csl-limited",
+   "join_key": "name:csl limited",
+   "primary": "client:csl-limited"
+  },
+  {
+   "absorbed": "client:seqirus-australia-pty-ltd",
+   "join_key": "abn:66120398067",
+   "primary": "client:csl-seqirus"
+  },
+  {
+   "absorbed": "client:delaware-north-companies-australia-pty-ltd",
+   "join_key": "abn:92003435345",
+   "primary": "client:delaware-north"
+  },
+  {
+   "absorbed": "client:dexus-funds-management-ltd",
+   "join_key": "abn:24060920783",
+   "primary": "client:dexus-funds-management-limited"
+  },
+  {
+   "absorbed": "client:digital-health-crc-limited",
+   "join_key": "abn:94626094111",
+   "primary": "client:digital-health-crc"
+  },
+  {
+   "absorbed": "donor:doordash-technologies-australia-pty-ltd",
+   "join_key": "name:doordash technologies australia pty ltd",
+   "primary": "client:doordash-technologies-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:dxc-technology-australia-pty-limited",
+   "join_key": "abn:18008476944",
+   "primary": "client:dxc-technology-australia"
+  },
+  {
+   "absorbed": "donor:eli-lilly-australia-pty-ltd",
+   "join_key": "name:eli lilly australia pty ltd",
+   "primary": "client:eli-lilly-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:employers-mutual-management-pty-ltd",
+   "join_key": "abn:11001735191",
+   "primary": "client:employers-mutual-limited"
+  },
+  {
+   "absorbed": "donor:employers-mutual-limited",
+   "join_key": "name:employers mutual limited",
+   "primary": "client:employers-mutual-limited"
+  },
+  {
+   "absorbed": "donor:endeavour-group-limited",
+   "join_key": "name:endeavour group limited",
+   "primary": "client:endeavour-group-limited"
+  },
+  {
+   "absorbed": "client:energy-futures-foundation-ltd",
+   "join_key": "abn:85687723897",
+   "primary": "client:energy-futures-foundation"
+  },
+  {
+   "absorbed": "donor:ericsson-australia-pty-ltd",
+   "join_key": "name:ericsson australia pty ltd",
+   "primary": "client:ericsson-australia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:euc-services-pty-ltd",
+   "join_key": "name:euc services pty ltd",
+   "primary": "client:euc-services-pty-ltd"
+  },
+  {
+   "absorbed": "donor:federal-chamber-of-automotive-industries",
+   "join_key": "name:federal chamber of automotive industries",
+   "primary": "client:federal-chamber-of-automotive-industries"
+  },
+  {
+   "absorbed": "client:forhealth-pty-ltd-abn-51-088-816-522",
+   "join_key": "abn:51088816522",
+   "primary": "client:forhealth-pty-ltd"
+  },
+  {
+   "absorbed": "client:franchise-council-of-australia-limited",
+   "join_key": "abn:17002789988",
+   "primary": "client:franchise-council-of-australia"
+  },
+  {
+   "absorbed": "client:the-australian-chamber-of-fruit-and-vegetable-industries-limited",
+   "join_key": "abn:67065246808",
+   "primary": "client:fresh-markets-australia"
+  },
+  {
+   "absorbed": "client:fujitsu-australia-ltd",
+   "join_key": "abn:19001011427",
+   "primary": "client:fujitsu-australia-limited"
+  },
+  {
+   "absorbed": "donor:gamuda-engineering-pty-ltd",
+   "join_key": "name:gamuda engineering pty ltd",
+   "primary": "client:gamuda-engineering-pty-ltd"
+  },
+  {
+   "absorbed": "client:gilead-sciences-pty-ltd",
+   "join_key": "abn:71072611708",
+   "primary": "client:gilead-sciences-pty-limited"
+  },
+  {
+   "absorbed": "client:gulanga-group-pty-ltd#2",
+   "join_key": "name:gulanga group pty ltd",
+   "primary": "client:gulanga-group-pty-ltd"
+  },
+  {
+   "absorbed": "donor:hancock-prospecting-pty-ltd",
+   "join_key": "name:hancock prospecting pty ltd",
+   "primary": "client:hancock-prospecting-pty-ltd"
+  },
+  {
+   "absorbed": "donor:hemmes-trading-pty-ltd",
+   "join_key": "name:hemmes trading pty ltd",
+   "primary": "client:hemmes-trading-pty-ltd"
+  },
+  {
+   "absorbed": "client:the-trustee-for-health-employees-superannuation-trust-australia-hesta",
+   "join_key": "abn:64971749321",
+   "primary": "client:hesta"
+  },
+  {
+   "absorbed": "client:hillarys-yacht-club-inc",
+   "join_key": "abn:92182629615",
+   "primary": "client:hillarys-yacht-club"
+  },
+  {
+   "absorbed": "client:manildra-group",
+   "join_key": "abn:18000183246",
+   "primary": "client:honan-investments-pty-ltd"
+  },
+  {
+   "absorbed": "client:hope-housing-fund-management-limited#2",
+   "join_key": "name:hope housing fund management limited",
+   "primary": "client:hope-housing-fund-management-limited"
+  },
+  {
+   "absorbed": "client:the-capricornian-ltd",
+   "join_key": "abn:66087650173",
+   "primary": "client:horizon-credit-union-limited"
+  },
+  {
+   "absorbed": "client:idemitsu-australia-resources",
+   "join_key": "abn:45010236272",
+   "primary": "client:idemitsu-australia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:iluka-resources-limited",
+   "join_key": "name:iluka resources limited",
+   "primary": "client:iluka-resources-limited"
+  },
+  {
+   "absorbed": "client:inherited-cancers-australia-limited",
+   "join_key": "abn:43159082792",
+   "primary": "client:inherited-cancers-australia"
+  },
+  {
+   "absorbed": "client:innovaero-pty-ltd",
+   "join_key": "abn:61150607373",
+   "primary": "client:innovaero"
+  },
+  {
+   "absorbed": "donor:inpex-operations-australia-pty-ltd",
+   "join_key": "name:inpex operations australia pty ltd",
+   "primary": "client:inpex-operations-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:institute-of-public-accountants-ltd",
+   "join_key": "abn:81004130643",
+   "primary": "client:institute-of-public-accountants"
+  },
+  {
+   "absorbed": "donor:insurance-australia-group-limited",
+   "join_key": "name:insurance australia group limited",
+   "primary": "client:insurance-australia-group-limited"
+  },
+  {
+   "absorbed": "client:jt-academy",
+   "join_key": "abn:24618611475",
+   "primary": "client:johnathon-thurston-academy"
+  },
+  {
+   "absorbed": "client:jt-academy-pty-ltd",
+   "join_key": "abn:24618611475",
+   "primary": "client:johnathon-thurston-academy"
+  },
+  {
+   "absorbed": "client:uniting-church-homes",
+   "join_key": "abn:15360992349",
+   "primary": "client:juniper"
+  },
+  {
+   "absorbed": "client:the-kaiela-institute",
+   "join_key": "abn:28152765529",
+   "primary": "client:kaiela-institute"
+  },
+  {
+   "absorbed": "donor:karreman-quarries-pty-ltd",
+   "join_key": "name:karreman quarries pty ltd",
+   "primary": "client:karreman-quarries-pty-ltd"
+  },
+  {
+   "absorbed": "donor:kellogg-brown-root-pty-ltd",
+   "join_key": "name:kellogg brown & root pty ltd",
+   "primary": "client:kellogg-brown-root-pty-ltd"
+  },
+  {
+   "absorbed": "client:kmart-australia-limited",
+   "join_key": "abn:73004700485",
+   "primary": "client:kmart-australia"
+  },
+  {
+   "absorbed": "donor:ktq-group-pty-ltd",
+   "join_key": "name:ktq group pty ltd",
+   "primary": "client:ktq-group-pty-ltd"
+  },
+  {
+   "absorbed": "client:l-oreal-australia-pty-ltd",
+   "join_key": "abn:40004191673",
+   "primary": "client:l-or-al-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:leda-holdings-pty-ltd",
+   "join_key": "abn:67001404557",
+   "primary": "client:leda-holdings"
+  },
+  {
+   "absorbed": "donor:let-australia-ltd",
+   "join_key": "name:let australia ltd",
+   "primary": "client:let-australia-ltd"
+  },
+  {
+   "absorbed": "client:life-without-barriers-a20",
+   "join_key": "abn:15101252171",
+   "primary": "client:life-without-barriers"
+  },
+  {
+   "absorbed": "client:lis-energy-limited",
+   "join_key": "abn:12634839857",
+   "primary": "client:lis-energy"
+  },
+  {
+   "absorbed": "donor:m-resources-trading-pty-ltd",
+   "join_key": "name:m resources trading pty ltd",
+   "primary": "client:m-resources-trading-pty-ltd"
+  },
+  {
+   "absorbed": "donor:macquarie-group-limited",
+   "join_key": "name:macquarie group limited",
+   "primary": "client:macquarie-group-limited"
+  },
+  {
+   "absorbed": "client:marand-precision-engineering-pty-ltd#2",
+   "join_key": "name:marand precision engineering pty ltd",
+   "primary": "client:marand-precision-engineering-pty-ltd"
+  },
+  {
+   "absorbed": "client:mates-in-construction-aust-limited#2",
+   "join_key": "name:mates in construction aust limited",
+   "primary": "client:mates-in-construction-aust-limited"
+  },
+  {
+   "absorbed": "client:mcmillan-shakespeare-ltd",
+   "join_key": "abn:39082449036",
+   "primary": "client:maxxia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:medicines-australia-limited",
+   "join_key": "name:medicines australia limited",
+   "primary": "client:medicines-australia-limited"
+  },
+  {
+   "absorbed": "client:minderoo-foundation#2",
+   "join_key": "name:minderoo foundation",
+   "primary": "client:minderoo-foundation"
+  },
+  {
+   "absorbed": "client:minderoo-foundation#3",
+   "join_key": "name:minderoo foundation",
+   "primary": "client:minderoo-foundation"
+  },
+  {
+   "absorbed": "donor:mineralogy-pty-ltd",
+   "join_key": "name:mineralogy pty ltd",
+   "primary": "client:mineralogy-pty-ltd"
+  },
+  {
+   "absorbed": "client:mondelez-australia-pty-ltd#2",
+   "join_key": "name:mondelez australia pty ltd",
+   "primary": "client:mondelez-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:mortgage-finance-association-of-australia",
+   "join_key": "abn:62006085552",
+   "primary": "client:mortgage-and-finance-association-of-australia"
+  },
+  {
+   "absorbed": "client:motor-trades-association-of-australia#2",
+   "join_key": "name:motor trades association of australia",
+   "primary": "client:motor-trades-association-of-australia"
+  },
+  {
+   "absorbed": "client:motor-trades-association-of-australia-ltd",
+   "join_key": "abn:66008643561",
+   "primary": "client:motor-trades-association-of-australia#2"
+  },
+  {
+   "absorbed": "donor:multiplex-constructions-pty-ltd",
+   "join_key": "name:multiplex constructions pty ltd",
+   "primary": "client:multiplex-constructions-pty-ltd"
+  },
+  {
+   "absorbed": "donor:national-automotive-leasing-and-salary-packaging-association",
+   "join_key": "name:national automotive leasing and salary packaging association",
+   "primary": "client:national-automotive-leasing-and-salary-packaging-association"
+  },
+  {
+   "absorbed": "client:nestle-australia-ltd",
+   "join_key": "abn:77000011316",
+   "primary": "client:nestl-australia-ltd"
+  },
+  {
+   "absorbed": "client:nextdc-limited",
+   "join_key": "abn:35143582521",
+   "primary": "client:nextdc"
+  },
+  {
+   "absorbed": "client:novalith-technologies-pty-ltd",
+   "join_key": "abn:80643785344",
+   "primary": "client:novalith-technologies"
+  },
+  {
+   "absorbed": "donor:npd-management-pty-ltd",
+   "join_key": "name:npd management pty ltd",
+   "primary": "client:npd-management-pty-ltd"
+  },
+  {
+   "absorbed": "client:nuclear-for-australia-ltd-abn-26-672-442-027",
+   "join_key": "abn:26672442027",
+   "primary": "client:nuclear-for-australia-ltd"
+  },
+  {
+   "absorbed": "client:pagerduty-pty-ltd",
+   "join_key": "abn:26672442027",
+   "primary": "client:nuclear-for-australia-ltd"
+  },
+  {
+   "absorbed": "donor:organon-pharma-pty-ltd",
+   "join_key": "name:organon pharma pty ltd",
+   "primary": "client:organon-pharma-pty-ltd"
+  },
+  {
+   "absorbed": "client:osaka-gas-australia-pty-ltd",
+   "join_key": "abn:49093246381",
+   "primary": "client:osaka-gas-australia"
+  },
+  {
+   "absorbed": "client:pacific-biotechnologies-australia-pty-ltd",
+   "join_key": "abn:85640746603",
+   "primary": "client:pacific-biotechnologies-australia-pty-limited"
+  },
+  {
+   "absorbed": "donor:pathology-australia-limited",
+   "join_key": "name:pathology australia limited",
+   "primary": "client:pathology-australia-limited"
+  },
+  {
+   "absorbed": "client:the-pharmacy-guild",
+   "join_key": "abn:84519669143",
+   "primary": "client:pharmacy-guild-of-australia"
+  },
+  {
+   "absorbed": "client:the-pharmacy-guild-of-australia",
+   "join_key": "abn:84519669143",
+   "primary": "client:pharmacy-guild-of-australia"
+  },
+  {
+   "absorbed": "donor:phebra-pty-ltd",
+   "join_key": "name:phebra pty ltd",
+   "primary": "client:phebra-pty-ltd"
+  },
+  {
+   "absorbed": "client:pherro-pharma-pty-ltd",
+   "join_key": "abn:96673730231",
+   "primary": "client:phero-pharma-pty-ltd"
+  },
+  {
+   "absorbed": "donor:phosphate-international-pty-ltd",
+   "join_key": "name:phosphate international pty ltd",
+   "primary": "client:phosphate-international-pty-ltd"
+  },
+  {
+   "absorbed": "client:pinterest-australia-pty-limited#2",
+   "join_key": "name:pinterest australia pty limited",
+   "primary": "client:pinterest-australia-pty-limited"
+  },
+  {
+   "absorbed": "client:plumbing-industry-climate-action-centre#2",
+   "join_key": "name:plumbing industry climate action centre",
+   "primary": "client:plumbing-industry-climate-action-centre"
+  },
+  {
+   "absorbed": "donor:pmb-defence-pty-ltd",
+   "join_key": "name:pmb defence pty ltd",
+   "primary": "client:pmb-defence-pty-ltd"
+  },
+  {
+   "absorbed": "donor:pratt-holdings-pty-ltd",
+   "join_key": "name:pratt holdings pty ltd",
+   "primary": "client:pratt-holdings-pty-ltd"
+  },
+  {
+   "absorbed": "client:private-healthcare-australia-ltd",
+   "join_key": "abn:35008621994",
+   "primary": "client:private-healthcare-australia"
+  },
+  {
+   "absorbed": "client:project-independence-ltd",
+   "join_key": "abn:46160299409",
+   "primary": "client:project-independence-limited"
+  },
+  {
+   "absorbed": "client:quandong-holdings-co-pty-ltd#2",
+   "join_key": "name:quandong holdings co pty ltd",
+   "primary": "client:quandong-holdings-co-pty-ltd"
+  },
+  {
+   "absorbed": "donor:qube-holdings-limited",
+   "join_key": "name:qube holdings limited",
+   "primary": "client:qube-holdings-limited"
+  },
+  {
+   "absorbed": "client:queensland-country-bank-ltd",
+   "join_key": "abn:77087651027",
+   "primary": "client:queensland-country-bank-limited"
+  },
+  {
+   "absorbed": "client:quinbrook-infrastructure-partners-pty-ltd",
+   "join_key": "abn:48608697258",
+   "primary": "client:quinbrook-infrastructure-partners"
+  },
+  {
+   "absorbed": "donor:raytheon-australia-pty-ltd",
+   "join_key": "name:raytheon australia pty ltd",
+   "primary": "client:raytheon-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:resourceco",
+   "join_key": "abn:45068976803",
+   "primary": "client:resource-co-pty-ltd"
+  },
+  {
+   "absorbed": "client:rspca-victoria",
+   "join_key": "abn:56749449191",
+   "primary": "client:royal-society-for-the-prevention-of-cruelty-to-animals-victoria-rspca-victoria"
+  },
+  {
+   "absorbed": "client:the-royal-society-for-the-prevention-of-cruelty-to-animals-victoria",
+   "join_key": "abn:56749449191",
+   "primary": "client:royal-society-for-the-prevention-of-cruelty-to-animals-victoria-rspca-victoria"
+  },
+  {
+   "absorbed": "donor:saab-australia-pty-ltd",
+   "join_key": "name:saab australia pty ltd",
+   "primary": "client:saab-australia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:sanofi-aventis-australia-pty-ltd",
+   "join_key": "name:sanofi aventis australia pty ltd",
+   "primary": "client:sanofi-aventis-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:southerncrossai-holdings-limited",
+   "join_key": "abn:96688872095",
+   "primary": "client:scx-ai-holdings-limited"
+  },
+  {
+   "absorbed": "donor:senex-energy-pty-ltd",
+   "join_key": "name:senex energy pty ltd",
+   "primary": "client:senex-energy-pty-ltd"
+  },
+  {
+   "absorbed": "client:serco-australia-pty-ltd",
+   "join_key": "abn:44003677352",
+   "primary": "client:serco-australia-pty-limited"
+  },
+  {
+   "absorbed": "client:settlement-services-international-limited",
+   "join_key": "abn:38031375761",
+   "primary": "client:settlement-services-international"
+  },
+  {
+   "absorbed": "client:settlement-services-international-ltd",
+   "join_key": "abn:38031375761",
+   "primary": "client:settlement-services-international"
+  },
+  {
+   "absorbed": "client:simcoa-operations-pty-ltd",
+   "join_key": "abn:42009064653",
+   "primary": "client:silicon-metal-company-of-australia"
+  },
+  {
+   "absorbed": "client:singtel-optus-pty-ltd",
+   "join_key": "abn:90052833208",
+   "primary": "client:singtel-optus-pty-limited"
+  },
+  {
+   "absorbed": "client:speech-pathology-australia",
+   "join_key": "abn:17008393440",
+   "primary": "client:speech-patholgy-australia"
+  },
+  {
+   "absorbed": "donor:sportsbet-pty-ltd",
+   "join_key": "name:sportsbet pty ltd",
+   "primary": "client:sportsbet-pty-ltd"
+  },
+  {
+   "absorbed": "client:spotify-australia-pty-ltd",
+   "join_key": "abn:70154200941",
+   "primary": "client:spotify-australia"
+  },
+  {
+   "absorbed": "client:strike-energy-pty-ltd",
+   "join_key": "abn:59078012745",
+   "primary": "client:strike-energy-limited"
+  },
+  {
+   "absorbed": "client:suicide-prevention-australia-ltd",
+   "join_key": "abn:64461352676",
+   "primary": "client:suicide-prevention-australia"
+  },
+  {
+   "absorbed": "donor:sydney-markets-ltd",
+   "join_key": "name:sydney markets ltd",
+   "primary": "client:sydney-markets-ltd"
+  },
+  {
+   "absorbed": "donor:tal-services-limited",
+   "join_key": "name:tal services limited",
+   "primary": "client:tal-services-limited"
+  },
+  {
+   "absorbed": "donor:tamboran-resources-limited",
+   "join_key": "name:tamboran resources limited",
+   "primary": "client:tamboran-resources-limited"
+  },
+  {
+   "absorbed": "client:the-alannah-madeline-foundation",
+   "join_key": "abn:96514115810",
+   "primary": "client:the-alannah-and-madeline-foundation-pro-bono"
+  },
+  {
+   "absorbed": "client:the-sunrise-project-australia-ltd#2",
+   "join_key": "abn:65159324697",
+   "primary": "client:the-sunrise-project-australia-limited"
+  },
+  {
+   "absorbed": "donor:the-sunrise-project-australia-limited",
+   "join_key": "name:the sunrise project australia limited",
+   "primary": "client:the-sunrise-project-australia-limited"
+  },
+  {
+   "absorbed": "client:university-of-southern-queensland",
+   "join_key": "abn:40234732081",
+   "primary": "client:the-university-of-southern-queensland"
+  },
+  {
+   "absorbed": "donor:the-village-building-co-limited",
+   "join_key": "name:the village building co limited",
+   "primary": "client:the-village-building-co-limited"
+  },
+  {
+   "absorbed": "client:tpg-capital-australia-pty-ltd",
+   "join_key": "abn:84109732452",
+   "primary": "client:tpg-capital-australia"
+  },
+  {
+   "absorbed": "client:twilio-australia-pty-ltd#2",
+   "join_key": "name:twilio australia pty ltd",
+   "primary": "client:twilio-australia-pty-ltd"
+  },
+  {
+   "absorbed": "client:tyre-stewardship-australia-ltd",
+   "join_key": "abn:44164971939",
+   "primary": "client:tyre-stewardship-australia-limited"
+  },
+  {
+   "absorbed": "client:ucb-australia-pty-ltd",
+   "join_key": "abn:48005799208",
+   "primary": "client:ucb-australia-proprietary-limited"
+  },
+  {
+   "absorbed": "client:ucb-pty-ltd",
+   "join_key": "abn:48005799208",
+   "primary": "client:ucb-australia-proprietary-limited"
+  },
+  {
+   "absorbed": "client:university-of-nsw",
+   "join_key": "abn:57195873179",
+   "primary": "client:university-of-new-south-wales"
+  },
+  {
+   "absorbed": "client:verto-ltd",
+   "join_key": "abn:34145498571",
+   "primary": "client:verto-limited"
+  },
+  {
+   "absorbed": "client:vestas-australian-wind-technology-pty-ltd",
+   "join_key": "abn:80089653878",
+   "primary": "client:vestas-australian-wind-technology-pty-limited"
+  },
+  {
+   "absorbed": "client:viasat-inc#2",
+   "join_key": "name:viasat inc",
+   "primary": "client:viasat-inc"
+  },
+  {
+   "absorbed": "donor:visa-ap-australia-pty-ltd",
+   "join_key": "name:visa ap australia pty ltd",
+   "primary": "client:visa-ap-australia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:watpac-limited",
+   "join_key": "name:watpac limited",
+   "primary": "client:watpac-limited"
+  },
+  {
+   "absorbed": "donor:wemoney-pty-ltd",
+   "join_key": "name:wemoney pty ltd",
+   "primary": "client:wemoney-pty-ltd"
+  },
+  {
+   "absorbed": "client:wgeh-pty-ltd#2",
+   "join_key": "name:wgeh pty ltd",
+   "primary": "client:wgeh-pty-ltd"
+  },
+  {
+   "absorbed": "donor:woodside-energy-group-ltd",
+   "join_key": "name:woodside energy group ltd",
+   "primary": "client:woodside-energy-group-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:woodside-energy-group-ltd",
+   "join_key": "name:woodside energy group ltd",
+   "primary": "client:woodside-energy-group-ltd"
+  },
+  {
+   "absorbed": "donor:woolworths-group-limited",
+   "join_key": "name:woolworths group limited",
+   "primary": "client:woolworths-group-limited"
+  },
+  {
+   "absorbed": "client:workday-australia-pty-ltd",
+   "join_key": "abn:75154840507",
+   "primary": "client:workday"
+  },
+  {
+   "absorbed": "fits_registrant:worley-services-pty-limited",
+   "join_key": "abn:61001279812",
+   "primary": "client:worley-services"
+  },
+  {
+   "absorbed": "client:yara-pilbara-fertilisers-pty-ltd#2",
+   "join_key": "name:yara pilbara fertilisers pty ltd",
+   "primary": "client:yara-pilbara-fertilisers-pty-ltd"
+  },
+  {
+   "absorbed": "donor:cmax-advisory",
+   "join_key": "name:cmax advisory",
+   "primary": "fits_registrant:cmax-advisory"
+  },
+  {
+   "absorbed": "fits_registrant:foreign-investment-advisory-australia-pty-ltd#2",
+   "join_key": "name:foreign investment advisory australia pty ltd",
+   "primary": "fits_registrant:foreign-investment-advisory-australia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:norton-rose-fulbright-australia",
+   "join_key": "name:norton rose fulbright australia",
+   "primary": "fits_registrant:norton-rose-fulbright-australia"
+  },
+  {
+   "absorbed": "fits_registrant:united-states-studies-centre#2",
+   "join_key": "name:united states studies centre",
+   "primary": "fits_registrant:united-states-studies-centre"
+  },
+  {
+   "absorbed": "fits_registrant:a-gr-advisors-pty-ltd",
+   "join_key": "abn:56665229112",
+   "primary": "lobbyist_firm:a-gr-advisors-pty-ltd"
+  },
+  {
+   "absorbed": "donor:anacta-strategies-pty-ltd",
+   "join_key": "name:anacta strategies pty ltd",
+   "primary": "lobbyist_firm:anacta-strategies-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:anacta-strategies-pty-ltd",
+   "join_key": "abn:64633978677",
+   "primary": "lobbyist_firm:anacta-strategies-pty-ltd"
+  },
+  {
+   "absorbed": "donor:barton-deakin-pty-ltd",
+   "join_key": "name:barton deakin pty ltd",
+   "primary": "lobbyist_firm:barton-deakin-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:barton-deakin-pty-ltd",
+   "join_key": "abn:65140067287",
+   "primary": "lobbyist_firm:barton-deakin-pty-ltd"
+  },
+  {
+   "absorbed": "donor:bb-win-win-outcomes",
+   "join_key": "name:bb win win outcomes",
+   "primary": "lobbyist_firm:bb-win-win-outcomes"
+  },
+  {
+   "absorbed": "donor:bdaas-consulting-pty-ltd",
+   "join_key": "name:bdaas consulting pty ltd",
+   "primary": "lobbyist_firm:bdaas-consulting-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:brockwell-strategy-pty-ltd",
+   "join_key": "abn:85675736259",
+   "primary": "lobbyist_firm:brockwell-strategy-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:bruce-hawker-consulting-pty-ltd",
+   "join_key": "abn:35081137180",
+   "primary": "lobbyist_firm:bruce-hawker-consulting-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:cahill-and-bailey-pty-ltd",
+   "join_key": "abn:14616647628",
+   "primary": "lobbyist_firm:cahill-and-bailey-pty-ltd"
+  },
+  {
+   "absorbed": "donor:capitol-research-pty-ltd",
+   "join_key": "name:capitol research pty ltd",
+   "primary": "lobbyist_firm:capitol-research-pty-ltd"
+  },
+  {
+   "absorbed": "client:comsult-aust-pty-ltd",
+   "join_key": "abn:26098280892",
+   "primary": "lobbyist_firm:comsult-aust-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:cornerstone-group-australia-pty-ltd",
+   "join_key": "abn:99153936719",
+   "primary": "lobbyist_firm:cornerstone-group-australia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:corporate-affairs-australia-pty-ltd",
+   "join_key": "name:corporate affairs australia pty ltd",
+   "primary": "lobbyist_firm:corporate-affairs-australia-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:corporate-affairs-australia",
+   "join_key": "abn:87629216262",
+   "primary": "lobbyist_firm:corporate-affairs-australia-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:counsel-house-pty-ltd",
+   "join_key": "abn:35631919009",
+   "primary": "lobbyist_firm:counsel-house-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:cpr-communications-public-relations-pty-ltd",
+   "join_key": "abn:94064357544",
+   "primary": "lobbyist_firm:cpr-communications-public-relations-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:ct-group-australia-pty-ltd",
+   "join_key": "name:ct group australia pty ltd",
+   "primary": "lobbyist_firm:ct-group-australia-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:dpg-advisory-solutions",
+   "join_key": "abn:14634403115",
+   "primary": "lobbyist_firm:dpg-advisory-solutions"
+  },
+  {
+   "absorbed": "fits_registrant:dragoman-pty-ltd",
+   "join_key": "abn:76619209915",
+   "primary": "lobbyist_firm:dragoman-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:ejf-advisory-pty-ltd",
+   "join_key": "abn:91659678047",
+   "primary": "lobbyist_firm:ejf-advisory-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:envoy-public-affairs",
+   "join_key": "abn:23630677673",
+   "primary": "lobbyist_firm:envoy-public-affairs-pty-ltd-formerly-tg-public-affairs-pty-ltd"
+  },
+  {
+   "absorbed": "client:fleet-foot-pty-ltd",
+   "join_key": "abn:93073524240",
+   "primary": "lobbyist_firm:fleetfoot-promotions-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:fti-consulting",
+   "join_key": "abn:49160397811",
+   "primary": "lobbyist_firm:fti-consulting-australia-pty-ltd"
+  },
+  {
+   "absorbed": "donor:govstrat-pty-ltd",
+   "join_key": "name:govstrat pty ltd",
+   "primary": "lobbyist_firm:govstrat-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:gra-partners-pty-ltd",
+   "join_key": "abn:56131702755",
+   "primary": "lobbyist_firm:gra-partners-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:gracosway-pty-ltd",
+   "join_key": "abn:50082123822",
+   "primary": "lobbyist_firm:gracosway-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:hawker-britton-group-pty-limited",
+   "join_key": "abn:79109681405",
+   "primary": "lobbyist_firm:hawker-britton-group-pty-ltd"
+  },
+  {
+   "absorbed": "client:oral-health-care-training-and-education",
+   "join_key": "abn:96648425085",
+   "primary": "lobbyist_firm:hawkshaw-pty-ltd"
+  },
+  {
+   "absorbed": "client:seniors-dental-care-australia",
+   "join_key": "abn:96648425085",
+   "primary": "lobbyist_firm:hawkshaw-pty-ltd"
+  },
+  {
+   "absorbed": "client:haztech-environmental",
+   "join_key": "abn:27630291348",
+   "primary": "lobbyist_firm:haztech-environmental"
+  },
+  {
+   "absorbed": "client:home-shored-services",
+   "join_key": "abn:11670574553",
+   "primary": "lobbyist_firm:home-shored-services"
+  },
+  {
+   "absorbed": "fits_registrant:horizon-gr-pty-ltd",
+   "join_key": "abn:72652169170",
+   "primary": "lobbyist_firm:horizon-gr-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:indo-pacific-advisory",
+   "join_key": "abn:78669769859",
+   "primary": "lobbyist_firm:indo-pacific-advisory-pty-ltd"
+  },
+  {
+   "absorbed": "donor:isdell-pty-ltd",
+   "join_key": "name:isdell pty ltd",
+   "primary": "lobbyist_firm:isdell-pty-ltd"
+  },
+  {
+   "absorbed": "client:humanise-health",
+   "join_key": "abn:58630921112",
+   "primary": "lobbyist_firm:kcm-advisory-pty-limited"
+  },
+  {
+   "absorbed": "fits_registrant:lunik-pty-ltd",
+   "join_key": "abn:83615178571",
+   "primary": "lobbyist_firm:lunik-pty-ltd"
+  },
+  {
+   "absorbed": "donor:markstone-group-pty-ltd",
+   "join_key": "name:markstone group pty ltd",
+   "primary": "lobbyist_firm:markstone-group-pty-ltd"
+  },
+  {
+   "absorbed": "client:molico-pty-ltd",
+   "join_key": "abn:52169196061",
+   "primary": "lobbyist_firm:molico-pty-ltd"
+  },
+  {
+   "absorbed": "client:national-advisory-pty-ltd",
+   "join_key": "abn:29634573363",
+   "primary": "lobbyist_firm:national-advisory-pty-ltd"
+  },
+  {
+   "absorbed": "donor:national-advisory-pty-ltd",
+   "join_key": "name:national advisory pty ltd",
+   "primary": "lobbyist_firm:national-advisory-pty-ltd"
+  },
+  {
+   "absorbed": "donor:nexus-apac-pty-ltd",
+   "join_key": "name:nexus apac pty ltd",
+   "primary": "lobbyist_firm:nexus-apac-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:northstar-public-affairs-pty-ltd",
+   "join_key": "abn:25638744046",
+   "primary": "lobbyist_firm:northstar-public-affairs-pty-ltd"
+  },
+  {
+   "absorbed": "donor:precision-public-affairs-pty-ltd",
+   "join_key": "name:precision public affairs pty ltd",
+   "primary": "lobbyist_firm:precision-public-affairs-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:precision-public-affairs-pty-ltd",
+   "join_key": "abn:42639299415",
+   "primary": "lobbyist_firm:precision-public-affairs-pty-ltd"
+  },
+  {
+   "absorbed": "donor:premiernational-pty-ltd",
+   "join_key": "name:premiernational pty ltd",
+   "primary": "lobbyist_firm:premiernational-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:premiernational-pty-ltd",
+   "join_key": "abn:71619450841",
+   "primary": "lobbyist_firm:premiernational-pty-ltd"
+  },
+  {
+   "absorbed": "donor:principle-advisory-pty-ltd",
+   "join_key": "name:principle advisory pty ltd",
+   "primary": "lobbyist_firm:principle-advisory-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:principle-advisory-pty-ltd",
+   "join_key": "abn:29657059848",
+   "primary": "lobbyist_firm:principle-advisory-pty-ltd"
+  },
+  {
+   "absorbed": "client:probity-international",
+   "join_key": "abn:77076174126",
+   "primary": "lobbyist_firm:probity-international-pty-ltd"
+  },
+  {
+   "absorbed": "donor:pyne-and-partners-pty-ltd",
+   "join_key": "name:pyne and partners pty ltd",
+   "primary": "lobbyist_firm:pyne-and-partners-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:pyne-partners-pty-ltd",
+   "join_key": "abn:81634747363",
+   "primary": "lobbyist_firm:pyne-and-partners-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:pynfall-pty-ltd",
+   "join_key": "abn:39008566943",
+   "primary": "lobbyist_firm:pynfall-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:radburn-partners",
+   "join_key": "abn:90604408826",
+   "primary": "lobbyist_firm:radburn-partners-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:rainmaker-strategic-planning-pty-ltd",
+   "join_key": "abn:39632234916",
+   "primary": "lobbyist_firm:rainmaker-strategic-planning-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:richardson-coutts-pty-ltd",
+   "join_key": "abn:82378912405",
+   "primary": "lobbyist_firm:richardson-coutts-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:s-a-mcsweeney-associates-pty-limited",
+   "join_key": "abn:78633657020",
+   "primary": "lobbyist_firm:s-a-mcsweeney-associates-pty-limited"
+  },
+  {
+   "absorbed": "fits_registrant:sanlaan-pty-ltd",
+   "join_key": "abn:21131482230",
+   "primary": "lobbyist_firm:sanlaan-pty-ltd"
+  },
+  {
+   "absorbed": "donor:sas-consulting-group-pty-ltd",
+   "join_key": "name:sas consulting group pty ltd",
+   "primary": "lobbyist_firm:sas-consulting-group-pty-ltd"
+  },
+  {
+   "absorbed": "donor:sec-newgate-pty-limited",
+   "join_key": "name:sec newgate pty limited",
+   "primary": "lobbyist_firm:sec-newgate-pty-limited"
+  },
+  {
+   "absorbed": "fits_registrant:sec-newgate-pty-limited",
+   "join_key": "abn:38162366056",
+   "primary": "lobbyist_firm:sec-newgate-pty-limited"
+  },
+  {
+   "absorbed": "client:simplicity-one-pty-ltd",
+   "join_key": "abn:38640087494",
+   "primary": "lobbyist_firm:simplicity-one-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:sodali-co",
+   "join_key": "abn:90122943131",
+   "primary": "lobbyist_firm:sodali-co-pty-ltd"
+  },
+  {
+   "absorbed": "donor:spring-street-advisory-pty-ltd",
+   "join_key": "name:spring street advisory pty ltd",
+   "primary": "lobbyist_firm:spring-street-advisory-pty-ltd"
+  },
+  {
+   "absorbed": "fits_registrant:tasman-public-affairs-pty-ltd",
+   "join_key": "abn:14688500245",
+   "primary": "lobbyist_firm:tasman-public-affairs"
+  },
+  {
+   "absorbed": "client:the-agenda-group-pty-ltd",
+   "join_key": "abn:92118248892",
+   "primary": "lobbyist_firm:the-agenda-group-pty-ltd"
+  },
+  {
+   "absorbed": "donor:the-trustee-for-bespoke-business-trust",
+   "join_key": "name:the trustee for bespoke business trust",
+   "primary": "lobbyist_firm:the-trustee-for-bespoke-business-trust"
+  },
+  {
+   "absorbed": "fits_registrant:etched-communications-pty-ltd",
+   "join_key": "abn:95164204111",
+   "primary": "lobbyist_firm:wilkinson-butler-pty-ltd"
+  }
+ ],
+ "stats": {
+  "abn_joins": 156,
+  "name_joins": 115,
+  "total_merges": 271
+ }
+}
